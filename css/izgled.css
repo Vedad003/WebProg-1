@@ -1,0 +1,639 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: #e9e9e9;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    background: #f2f2f2;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+h2,
+h3 {
+    color: #c30f10;
+}
+
+p {
+    text-align: center;
+}
+
+header {
+    width: 80%;
+    margin: 0 auto;
+    background-color: white;
+}
+
+header img {
+    margin: 10px 0 10px 30px;
+    max-width: 100%;
+    height: auto;
+}
+
+nav {
+    background-color: #c30f10;
+    padding: 0;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline-block;
+}
+
+nav a,
+nav a:hover,
+nav a:visited,
+nav a:active {
+    color: white;
+    padding: 10px 20px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    background-color: #a10c0d;
+}
+
+a,
+a:hover,
+a:visited,
+a:active {
+    color: #c30f10;
+    font-weight: bold;
+}
+
+article {
+    width: 80%;
+    margin: 0 auto;
+    padding: 25px 40px;
+    background-color: white;
+    min-height: 600px;
+    border-bottom: 2px solid #c30f10;
+    display: flow-root;
+}
+
+.content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+article img {
+    float: right;
+    margin-left: 15px;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    max-width: 100%;
+    height: auto;
+}
+
+table {
+    margin: 20px auto;
+    width: 80%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+td,
+th {
+    font-size: 14px;
+    border: 1px solid #ccc;
+    padding: 12px;
+}
+
+th {
+    color: #6d6c6c;
+    background-color: #f7dcdc;
+    height: 40px;
+    text-align: center;
+}
+
+td {
+    text-align: left;
+}
+
+td:nth-child(4) {
+    text-align: right;
+    padding-right: 10px;
+}
+
+tr:nth-child(odd) {
+    background-color: #f5f5f5;
+}
+
+fieldset {
+    width: 60%;
+    margin: 0 auto 20px;
+    padding: 15px;
+    background-color: #f7f7f7;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+fieldset legend {
+    color: #c30f10;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+label {
+    display: inline-block;
+    width: 30%;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+select,
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 60%;
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    width: auto;
+}
+
+input[type="checkbox"] {
+    margin-left: 30%;
+}
+
+button {
+    background-color: #c30f10;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #a10c0d;
+}
+
+iframe {
+    margin-top: 20px;
+    max-width: 100%;
+}
+
+footer {
+    padding: 15px;
+    min-height: 45px;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: center;
+}
+
+body:has(canvas) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #eef2f3, #8e9eab);
+    padding: 0;
+}
+
+body:has(canvas) h1 {
+    color: #333;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.toolbar {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.toolbar label {
+    font-size: 14px;
+    color: #444;
+    margin-right: 5px;
+}
+
+.toolbar button {
+    background-color: #0078d7;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.toolbar button:hover {
+    background-color: #005fa3;
+}
+
+canvas {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    touch-action: none;
+    max-width: 90vw;
+    max-height: 70vh;
+    cursor: url("marker.png") 0 30, auto;
+}
+
+body:has(canvas) footer {
+    background: transparent;
+    color: #444;
+    margin-top: 20px;
+}
+
+body:has(#board) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    background: #e3d7b4;
+}
+
+body:has(#board) h1 {
+    margin-top: 15px;
+    color: #4b382a;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+body:has(#board) .toolbar {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    gap: 10px;
+    margin: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+body:has(#board) .toolbar button {
+    background: #8b5e3c;
+}
+
+body:has(#board) .toolbar button:hover {
+    background: #70472b;
+}
+
+#board {
+    position: relative;
+    width: 90%;
+    min-height: 450px;
+    flex-grow: 1;
+    background: url("slike/pluto.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.note,
+.quote,
+.pinned-img {
+    position: absolute;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: move;
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s ease;
+}
+
+.note.color1 {
+    background: #fdfd96;
+}
+
+.note.color2 {
+    background: #ffb6b9;
+}
+
+.note.color3 {
+    background: #c6f1e7;
+}
+
+.note.color4 {
+    background: #f6d6ad;
+}
+
+.note.color5 {
+    background: #d4a5a5;
+}
+
+.note.color6 {
+    background: #b5ead7;
+}
+
+.note[contenteditable="true"] {
+    outline: none;
+    min-width: 100px;
+    min-height: 60px;
+    font-size: 14px;
+}
+
+.quote {
+    font-family: Georgia, serif;
+    color: #4b382a;
+    background: #fff5e6;
+    font-style: italic;
+    text-align: center;
+    width: 200px;
+}
+
+.pinned-img img {
+    width: 120px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.pinned-img {
+    box-shadow: none;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    background: none;
+    border: none;
+    color: #b30000;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 1000;
+    transition: opacity 0.2s ease,
+                color 0.2s ease,
+                transform 0.1s ease;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+    padding: 0;
+    margin: 0;
+}
+
+.note:hover .delete-btn,
+.pinned-img:hover .delete-btn,
+.quote:hover .delete-btn {
+    opacity: 1;
+}
+
+.pinned-img .delete-btn:hover,
+.note .delete-btn:hover,
+.quote .delete-btn:hover {
+    color: #ff0000;
+    transform: scale(1.15);
+    background: transparent;
+}
+
+.note a,
+.quote a {
+    background: transparent;
+    outline: none;
+}
+
+.quote:focus,
+.quote .delete-btn:focus,
+.note .delete-btn:focus {
+    outline: none;
+}
+
+body:has(#board) footer {
+    background: transparent;
+    color: #5b4636;
+    margin: 10px;
+}
+
+body:has(.taskList) {
+    padding: 20px;
+    background: #f2f2f2;
+    text-align: center;
+}
+
+.buttons {
+    margin-bottom: 20px;
+}
+
+.board {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.column {
+    background: white;
+    width: 30%;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.column h2 {
+    margin-top: 0;
+    color: #c30f10;
+}
+
+.task {
+    background: #f7dcdc;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: grab;
+    user-select: none;
+    font-weight: bold;
+    border-left: 4px solid #c30f10;
+}
+
+.task:active {
+    cursor: grabbing;
+}
+
+.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+.taskList {
+    min-height: 200px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: white;
+    width: 300px;
+    max-width: 90%;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.modal-content input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.modal-buttons {
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 8px 15px;
+    margin: 0 10px;
+    border: none;
+    background: #c30f10;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal-buttons button:hover {
+    background: #a10c0d;
+}
+
+#clearModal .modal-content p {
+    margin-top: 10px;
+    color: #555;
+}
+
+#clearModal .modal-buttons button:first-child {
+    background: #e74c3c;
+}
+
+#clearModal .modal-buttons button:first-child:hover {
+    background: #c0392b;
+}
+
+@media (max-width: 768px) {
+    header,
+    article {
+        width: 95%;
+    }
+
+    article {
+        padding: 20px;
+    }
+
+    nav ul li {
+        display: inline-block;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    fieldset {
+        width: 95%;
+    }
+
+    label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        width: 100%;
+    }
+
+    input[type="checkbox"] {
+        margin-left: 0;
+    }
+
+    .board {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .column {
+        width: 95%;
+    }
+
+    .toolbar {
+        max-width: 95%;
+        flex-wrap: wrap;
+    }
+
+    #board {
+        width: 95%;
+    }
+}
