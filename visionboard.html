@@ -1,28 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vision Board</title>
-  <link rel="stylesheet" href="css/izgled.css" />
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vision Board</title>
+
+    <link rel="stylesheet" href="css/izgled.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
+
 <body>
-  <h1>Student Fun Zone - Vision Board</h1>
 
-  <div class="toolbar">
-    <button id="addNoteBtn">+ Post It</button>
-    <button id="addImageBtn">+ Slika</button>
-    <button id="addQuoteBtn">+ Citat</button>
-    <button id="saveBtn">Snimi</button>
-    <button id="clearBtn">Očisti ploču</button>
-  </div>
+    <h1>Student Fun Zone - Vision Board</h1>
 
-  <div id="board"></div>
+    <div class="toolbar">
 
-  <footer>
-    <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
-  </footer>
+        <button id="addNoteBtn">+ Post It</button>
 
-  <script src="javascript1.js"></script>
+        <button id="addImageBtn">+ Slika</button>
+
+        <button id="addQuoteBtn">+ Citat</button>
+
+        <button id="saveBtn">Snimi</button>
+
+        <button id="pdfBtn">Snimi kao PDF</button>
+
+        <button type="button" onclick="openMailPopup()">Pošalji mailom</button>
+
+        <button id="clearBtn">Očisti ploču</button>
+
+    </div>
+
+    <div id="board"></div>
+
+    <div id="mailModal" class="modal">
+
+        <div class="modal-content">
+
+            <h3>Pošalji mailom</h3>
+
+            <label for="mailAddress">E-mail adresa:</label>
+
+            <input type="email" id="mailAddress" placeholder="ime@primjer.com">
+
+            <div class="modal-buttons">
+
+                <button type="button" onclick="sendMail()">Pošalji</button>
+
+                <button type="button" onclick="closeMailPopup()">Poništi</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+    </footer>
+
+    <script src="javascript1.js"></script>
+
+    <script src="mail.js"></script>
+
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 *,
 *::before,
 *::after {
@@ -49,6 +50,8 @@ header img {
 nav {
     background-color: #c30f10;
     padding: 0;
+    position: relative;
+    z-index: 100;
 }
 
 nav ul {
@@ -59,6 +62,7 @@ nav ul {
 
 nav ul li {
     display: inline-block;
+    position: relative;
 }
 
 nav a,
@@ -78,6 +82,32 @@ nav a {
 nav a:hover {
     text-decoration: underline;
     background-color: #a10c0d;
+}
+
+nav ul li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    background-color: #c30f10;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+nav ul li:hover > ul,
+nav ul li:focus-within > ul {
+    display: block;
+}
+
+nav ul li ul li {
+    display: block;
+    width: 100%;
+}
+
+nav ul li ul a {
+    display: block;
+    white-space: nowrap;
+    padding: 10px 15px;
 }
 
 a,
@@ -112,6 +142,15 @@ article img {
     margin-bottom: 15px;
     max-width: 100%;
     height: auto;
+}
+
+iframe {
+    display: block;
+    width: 80%;
+    height: 750px;
+    margin: 0 auto;
+    border: none;
+    background-color: white;
 }
 
 table {
@@ -213,11 +252,6 @@ button:hover {
     background-color: #a10c0d;
 }
 
-iframe {
-    margin-top: 20px;
-    max-width: 100%;
-}
-
 footer {
     padding: 15px;
     min-height: 45px;
@@ -233,7 +267,7 @@ footer {
     text-align: center;
 }
 
-body:has(canvas) {
+body:has(canvas#board) {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -242,13 +276,15 @@ body:has(canvas) {
     padding: 0;
 }
 
-body:has(canvas) h1 {
+body:has(canvas#board) h1 {
     color: #333;
     margin-bottom: 10px;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-.toolbar {
+body:has(canvas#board) .toolbar {
+    width: auto;
+    max-width: 95%;
     background: white;
     padding: 10px 15px;
     border-radius: 12px;
@@ -261,33 +297,52 @@ body:has(canvas) h1 {
     margin-bottom: 15px;
 }
 
-.toolbar label {
+body:has(canvas#board) .toolbar label {
+    width: auto;
     font-size: 14px;
     color: #444;
     margin-right: 5px;
 }
 
-.toolbar button {
+body:has(canvas#board) .toolbar input {
+    width: auto;
+    margin: 0;
+}
+
+body:has(canvas#board) .toolbar input[type="range"] {
+    max-width: 120px;
+}
+
+body:has(canvas#board) .toolbar button {
     background-color: #0078d7;
     border-radius: 8px;
     padding: 8px 12px;
 }
 
-.toolbar button:hover {
+body:has(canvas#board) .toolbar button:hover {
     background-color: #005fa3;
 }
 
-canvas {
+body:has(canvas#board) #exportArea {
+    width: 90%;
+    display: flex;
+    justify-content: center;
+}
+
+body:has(canvas#board) canvas {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
     background-color: white;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     touch-action: none;
-    max-width: 90vw;
-    max-height: 70vh;
     cursor: url("marker.png") 0 30, auto;
 }
 
-body:has(canvas) footer {
+body:has(canvas#board) footer {
+    width: 100%;
     background: transparent;
     color: #444;
     margin-top: 20px;
@@ -314,6 +369,7 @@ body:has(#board) .toolbar {
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin: 10px;
     position: relative;
@@ -576,9 +632,140 @@ body:has(.taskList) {
     background: #c0392b;
 }
 
+body:has(#aquarium) {
+    min-height: 100vh;
+    padding: 20px;
+    background: #eaf4f7;
+    text-align: center;
+}
+
+body:has(#aquarium) h1 {
+    color: #24566b;
+}
+
+body:has(#aquarium) .toolbar {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+body:has(#aquarium) .toolbar label {
+    width: auto;
+    font-weight: bold;
+}
+
+body:has(#aquarium) .toolbar select,
+body:has(#aquarium) .toolbar input {
+    width: auto;
+    margin: 0;
+}
+
+body:has(#aquarium) .toolbar select {
+    padding: 8px;
+}
+
+body:has(#aquarium) .toolbar button {
+    background: #287da0;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+body:has(#aquarium) .toolbar button:hover {
+    background: #1c607e;
+}
+
+body:has(#aquarium) #exportArea {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+#aquarium {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border: 5px solid #397b9c;
+    border-radius: 12px;
+    background: #75c9e8;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.2),
+                0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#water {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #75c9e8;
+    z-index: 1;
+}
+
+#sand {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background: linear-gradient(
+        to bottom,
+        #e8d49b,
+        #c9a96e
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    color: #a58a55;
+    font-size: 25px;
+}
+
+.aquarium-item {
+    position: absolute;
+    z-index: 2;
+    font-size: 38px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.aquarium-item:active {
+    cursor: grabbing;
+}
+
+.aquarium-item.selected {
+    outline: 2px dashed #ffffff;
+    border-radius: 5px;
+}
+
+.aquarium-item.decoration {
+    font-size: 42px;
+}
+
+.aquarium-item.fish {
+    font-size: 38px;
+}
+
+body:has(#aquarium) footer {
+    background: transparent;
+    color: #45616d;
+}
+
 @media (max-width: 768px) {
+
     header,
-    article {
+    article,
+    iframe {
         width: 95%;
     }
 
@@ -593,6 +780,10 @@ body:has(.taskList) {
     nav a {
         padding: 10px;
         font-size: 12px;
+    }
+
+    nav ul li ul {
+        min-width: 160px;
     }
 
     table {
@@ -635,5 +826,65 @@ body:has(.taskList) {
 
     #board {
         width: 95%;
+    }
+
+    iframe {
+        height: 700px;
+    }
+
+    body:has(canvas#board) .toolbar label {
+        width: auto;
+    }
+
+    body:has(canvas#board) #exportArea,
+    body:has(#aquarium) #exportArea {
+        width: 95%;
+    }
+
+    body:has(#aquarium) #aquarium {
+        height: 350px;
+    }
+
+    body:has(#aquarium) .aquarium-item {
+        font-size: 30px;
+    }
+
+    body:has(#aquarium) .aquarium-item.decoration {
+        font-size: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    nav ul li {
+        display: block;
+    }
+
+    nav ul li ul {
+        position: static;
+        box-shadow: none;
+    }
+
+    nav ul li:hover > ul,
+    nav ul li:focus-within > ul {
+        display: block;
+    }
+
+    iframe {
+        height: 650px;
+    }
+
+    body:has(canvas#board) .toolbar,
+    body:has(#aquarium) .toolbar {
+        flex-direction: column;
+    }
+
+    body:has(#aquarium) .toolbar button,
+    body:has(#aquarium) .toolbar select {
+        width: 100%;
+    }
+
+    body:has(#aquarium) #aquarium {
+        height: 300px;
     }
 }

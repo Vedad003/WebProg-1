@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interaktivni akvarijum</title>
+
+    <link rel="stylesheet" href="css/izgled.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <h1>Interaktivni akvarijum</h1>
+
+    <div class="toolbar">
+
+        <label for="fishType">Ribe:</label>
+
+        <select id="fishType">
+            <option value="🐠">Klaun-riba</option>
+            <option value="🐟">Tropska riba</option>
+            <option value="🐡">Napuhana riba</option>
+            <option value="🦈">Mala ajkula</option>
+            <option value="🐬">Delfin</option>
+            <option value="🐢">Kornjača</option>
+        </select>
+
+        <button id="addFish">Dodaj ribu</button>
+
+        <label for="decorType">Biljke i dekoracije:</label>
+
+        <select id="decorType">
+            <option value="🌿">Vodena biljka</option>
+            <option value="🌱">Trava</option>
+            <option value="🪸">Koralj</option>
+            <option value="🪨">Kamen</option>
+            <option value="🐚">Školjka</option>
+        </select>
+
+        <button id="addDecor">Dodaj dekoraciju</button>
+
+        <label for="waterColor">Boja vode:</label>
+
+        <input type="color" id="waterColor" value="#75c9e8">
+
+        <button id="clearAquarium">Očisti akvarijum</button>
+
+        <button id="savePng">Snimi kao PNG</button>
+
+        <button id="savePdf">Snimi kao PDF</button>
+
+        <button type="button" onclick="openMailPopup()">Pošalji mailom</button>
+
+    </div>
+
+    <p>
+        Prevucite elemente mišem da ih premjestite.
+        Kliknite na element i pritisnite Delete da ga obrišete.
+    </p>
+
+    <div id="exportArea">
+
+        <div id="aquarium">
+
+            <div id="water"></div>
+
+            <div id="sand">
+                <span>〰 〰 〰 〰 〰 〰 〰 〰</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="mailModal" class="modal">
+
+        <div class="modal-content">
+
+            <h3>Pošalji mailom</h3>
+
+            <label for="mailAddress">E-mail adresa:</label>
+
+            <input type="email" id="mailAddress" placeholder="ime@primjer.com">
+
+            <div class="modal-buttons">
+                <button type="button" onclick="sendMail()">Pošalji</button>
+                <button type="button" onclick="closeMailPopup()">Poništi</button>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="akvarijum.js"></script>
+    <script src="mail.js"></script>
+
+</body>
+</html>
